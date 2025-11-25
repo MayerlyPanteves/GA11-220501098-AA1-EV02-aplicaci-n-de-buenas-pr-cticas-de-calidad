@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requerimientos básicos de calidad de software</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .requirement-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .requirement-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .requirement-card h3 {
+            display: flex;
+            align-items: center;
+            margin-top: 0;
+        }
+        
+        .requirement-card h3::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 0.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-number {
+            background-color: var(--secondary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+        
+        /* Estilos para los checklists */
+        .checklist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .checklist {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .checklist h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .checklist-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+        
+        .checklist-summary {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step::after {
+                display: none;
+            }
+            
+            .process-step {
+                margin-bottom: 1rem;
+                width: 100%;
+            }
+            
+            .checklist-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Requerimientos básicos de calidad de software</h1>
+            <p>Garantizando excelencia en el desarrollo de software</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Introducción</h2>
+            <p>La calidad del software es un factor crítico para el éxito de cualquier proyecto tecnológico. Un software de calidad no solo cumple con los requisitos funcionales, sino que también es confiable, mantenible, eficiente y seguro.</p>
+            <p>En esta guía, exploraremos los requerimientos básicos que todo software debe cumplir para garantizar su calidad, considerando cuatro aspectos fundamentales del proceso de desarrollo.</p>
+        </section>
+        
+        <section class="requirement-section">
+            <h2>1. Diseño de instrumentos de calidad de software</h2>
+            <p>Para medir y garantizar la calidad del software, es necesario implementar instrumentos específicos que evalúen diferentes aspectos del producto:</p>
+            
+            <div class="requirement-card">
+                <h3>Listas de verificación (Checklists)</h3>
+                <p>Documentos que enumeran los criterios de calidad que deben verificarse en cada fase del desarrollo.</p>
+                
+                <div class="checklist-container">
+                    <div class="checklist">
+                        <h3>Checklist de requisitos</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req1">
+                            <label for="req1">Los requisitos son completos y cubren todas las funcionalidades necesarias</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req2">
+                            <label for="req2">Los requisitos son consistentes y no presentan contradicciones</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req3">
+                            <label for="req3">Cada requisito es verificable y medible</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req4">
+                            <label for="req4">Los requisitos tienen prioridad definida (alta, media, baja)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req5">
+                            <label for="req5">Se han identificado y documentado las dependencias entre requisitos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req6">
+                            <label for="req6">Los requisitos no funcionales (rendimiento, seguridad, usabilidad) están definidos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="req7">
+                            <label for="req7">Existe trazabilidad entre requisitos de negocio y requisitos técnicos</label>
+                        </div>
+                        <div class="checklist-summary">
+                            <span>Progreso:</span>
+                            <span id="req-progress">0/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>Checklist de diseño</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design1">
+                            <label for="design1">La arquitectura del sistema está claramente documentada</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design2">
+                            <label for="design2">Los patrones de diseño utilizados son apropiados para el problema</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design3">
+                            <label for="design3">El diseño es modular y promueve la reutilización de componentes</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design4">
+                            <label for="design4">Se han considerado aspectos de escalabilidad y rendimiento</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design5">
+                            <label for="design5">Las interfaces entre módulos están bien definidas</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design6">
+                            <label for="design6">El diseño considera la gestión de errores y casos excepcionales</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="design7">
+                            <label for="design7">Se han identificado posibles cuellos de botella y puntos de falla</label>
+                        </div>
+                        <div class="checklist-summary">
+                            <span>Progreso:</span>
+                            <span id="design-progress">0/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>Checklist de código</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code1">
+                            <label for="code1">El código sigue los estándares de codificación establecidos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code2">
+                            <label for="code2">Los nombres de variables, funciones y clases son descriptivos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code3">
+                            <label for="code3">El código está adecuadamente comentado (sin exceso ni falta)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code4">
+                            <label for="code4">No hay código duplicado o se ha justificado su duplicación</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code5">
+                            <label for="code5">Las funciones y métodos tienen una única responsabilidad</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code6">
+                            <label for="code6">El código pasa todas las pruebas unitarias</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="code7">
+                            <label for="code7">Se han manejado adecuadamente los casos de error y excepciones</label>
+                        </div>
+                        <div class="checklist-summary">
+                            <span>Progreso:</span>
+                            <span id="code-progress">0/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>Checklist de pruebas</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test1">
+                            <label for="test1">Existe un plan de pruebas documentado</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test2">
+                            <label for="test2">Se han definido casos de prueba para todos los requisitos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test3">
+                            <label for="test3">Las pruebas cubren casos normales, límite y excepcionales</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test4">
+                            <label for="test4">Se han realizado pruebas de integración entre módulos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test5">
+                            <label for="test5">Se han ejecutado pruebas de rendimiento y carga</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test6">
+                            <label for="test6">Las pruebas de seguridad han sido implementadas</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="test7">
+                            <label for="test7">Existe un proceso definido para la gestión de defectos encontrados</label>
+                        </div>
+                        <div class="checklist-summary">
+                            <span>Progreso:</span>
+                            <span id="test-progress">0/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requirement-card">
+                <h3>Métricas de calidad</h3>
+                <p>Mediciones cuantitativas que permiten evaluar atributos específicos del software:</p>
+                <ul>
+                    <li>Complejidad ciclomática</li>
+                    <li>Densidad de defectos</li>
+                    <li>Tiempo medio entre fallos (MTBF)</li>
+                    <li>Cobertura de código</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <h3>Herramientas de análisis automatizado</h3>
+                <p>Software especializado que ayuda a identificar problemas de calidad:</p>
+                <ul>
+                    <li>Analizadores estáticos de código</li>
+                    <li>Herramientas de pruebas automatizadas</li>
+                    <li>Sistemas de integración continua</li>
+                    <li>Plataformas de monitorización de rendimiento</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="requirement-section">
+            <h2>2. Selección de buenas prácticas de calidad</h2>
+            <p>La implementación de buenas prácticas es esencial para desarrollar software de alta calidad de manera consistente:</p>
+            
+            <div class="requirement-card">
+                <h3>Prácticas de desarrollo</h3>
+                <ul>
+                    <li><strong>Programación por pares (Pair Programming):</strong> Dos desarrolladores trabajando juntos en el mismo código.</li>
+                    <li><strong>Revisión de código (Code Review):</strong> Evaluación sistemática del código por otros desarrolladores.</li>
+                    <li><strong>Desarrollo guiado por pruebas (TDD):</strong> Escribir pruebas antes del código de producción.</li>
+                    <li><strong>Integración continua:</strong> Integrar cambios de código frecuentemente con verificación automática.</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <h3>Prácticas de gestión</h3>
+                <ul>
+                    <li><strong>Gestión de configuración:</strong> Control de versiones y gestión de cambios.</li>
+                    <li><strong>Seguimiento de defectos:</strong> Sistema centralizado para reportar y rastrear problemas.</li>
+                    <li><strong>Gestión de requisitos:</strong> Documentación y trazabilidad de requisitos.</li>
+                    <li><strong>Retrospectivas periódicas:</strong> Evaluación regular del proceso para identificar mejoras.</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Nota:</strong> La selección de prácticas debe adaptarse al contexto específico del proyecto, considerando factores como el tamaño del equipo, la criticidad del software y los recursos disponibles.</p>
+            </div>
+        </section>
+        
+        <section class="requirement-section">
+            <h2>3. Proceso personal de desarrollo de software</h2>
+            <p>Cada desarrollador debe establecer y seguir un proceso personal que garantice la calidad de su trabajo:</p>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Comprensión</h3>
+                    <p>Analizar y comprender completamente los requisitos antes de comenzar a codificar.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Diseño</h3>
+                    <p>Crear un diseño claro antes de la implementación, considerando arquitectura y patrones.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Implementación</h3>
+                    <p>Escribir código limpio, bien estructurado y siguiendo estándares establecidos.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Pruebas</h3>
+                    <p>Verificar el código mediante pruebas unitarias, de integración y funcionales.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3>Revisión</h3>
+                    <p>Revisar el código buscando posibles mejoras, errores o inconsistencias.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <h3>Refactorización</h3>
+                    <p>Mejorar la estructura del código sin alterar su comportamiento externo.</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Mejora continua:</strong> El proceso personal debe evolucionar con la experiencia, incorporando nuevas técnicas y aprendiendo de los errores pasados.</p>
+            </div>
+        </section>
+        
+        <section class="requirement-section">
+            <h2>4. Documentación del proceso de calidad</h2>
+            <p>La documentación adecuada es fundamental para mantener y mejorar la calidad del software a lo largo del tiempo:</p>
+            
+            <div class="requirement-card">
+                <h3>Plan de calidad</h3>
+                <p>Documento que define los objetivos, estándares, procesos y responsabilidades relacionados con la calidad.</p>
+                <ul>
+                    <li>Estándares de codificación</li>
+                    <li>Procedimientos de revisión</li>
+                    <li>Criterios de aceptación</li>
+                    <li>Métricas a recopilar</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <h3>Registros de calidad</h3>
+                <p>Documentación que evidencia las actividades de calidad realizadas:</p>
+                <ul>
+                    <li>Informes de pruebas</li>
+                    <li>Registros de revisiones de código</li>
+                    <li>Resultados de auditorías</li>
+                    <li>Métricas de calidad recopiladas</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <h3>Informes de no conformidades</h3>
+                <p>Documentación de problemas identificados y acciones correctivas:</p>
+                <ul>
+                    <li>Reportes de defectos</li>
+                    <li>Análisis de causa raíz</li>
+                    <li>Planes de acción correctiva</li>
+                    <li>Seguimiento de implementación</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Importancia:</strong> La documentación no solo sirve como evidencia del trabajo realizado, sino que también facilita la mejora continua al proporcionar datos para el análisis retrospectivo.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 - Requerimientos Básicos de Calidad de Software</p>
+            <p>Desarrollado para garantizar la excelencia en el desarrollo de software</p>
+        </div>
+    </footer>
+
+    <script>
+        // Actualizar el progreso de los checklists
+        function updateProgress(checklistId, totalItems) {
+            const checkboxes = document.querySelectorAll(`#${checklistId} input[type="checkbox"]`);
+            const progressElement = document.getElementById(`${checklistId}-progress`);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const checkedCount = document.querySelectorAll(`#${checklistId} input[type="checkbox"]:checked`).length;
+                    progressElement.textContent = `${checkedCount}/${totalItems}`;
+                });
+            });
+        }
+        
+        // Inicializar el seguimiento del progreso para cada checklist
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress('req1', 7);
+            updateProgress('design1', 7);
+            updateProgress('code1', 7);
+            updateProgress('test1', 7);
+        });
+    </script>
+</body>
+</html>
